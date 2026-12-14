@@ -46,6 +46,11 @@
 
         go60 = firmware.combine_uf2 go60_left go60_right "go60";
 
+        keymap-preview = pkgs.runCommandNoCC "keymap-preview" { } ''
+          mkdir -p "$out"
+          ${pkgs.python3}/bin/python3 ${./config/render-keymap.py} ${projector} \
+            ${sharedKeymap} ${go60Keymap} ${zmk}/app/boards/arm "$out/index.html"
+        '';
       };
     };
 }

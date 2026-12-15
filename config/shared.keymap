@@ -45,22 +45,21 @@
 
 /* Automatically generated layer name defines */
 #define LAYER_HRM_WinLinx 0
-#define LAYER_Autoshift 1
-#define LAYER_LeftPinky 2
-#define LAYER_LeftRingy 3
-#define LAYER_LeftMiddy 4
-#define LAYER_LeftIndex 5
-#define LAYER_RightIndex 6
-#define LAYER_RightMiddy 7
-#define LAYER_RightRingy 8
-#define LAYER_RightPinky 9
-#define LAYER_Cursor 10
-#define LAYER_Symbol 11
-#define LAYER_Mouse 12
-#define LAYER_MouseSlow 13
-#define LAYER_MouseFast 14
-#define LAYER_MouseWarp 15
-#define LAYER_Magic 16
+#define LAYER_LeftPinky 1
+#define LAYER_LeftRingy 2
+#define LAYER_LeftMiddy 3
+#define LAYER_LeftIndex 4
+#define LAYER_RightIndex 5
+#define LAYER_RightMiddy 6
+#define LAYER_RightRingy 7
+#define LAYER_RightPinky 8
+#define LAYER_Cursor 9
+#define LAYER_Symbol 10
+#define LAYER_Mouse 11
+#define LAYER_MouseSlow 12
+#define LAYER_MouseFast 13
+#define LAYER_MouseWarp 14
+#define LAYER_Magic 15
 
 /* Go60 touchpads: TailorKey behavior with tuned pointer and scroll gains. */
 #if KB_TYPE == KB_TYPE_GO_60
@@ -434,40 +433,6 @@
 / {
     macros {
 
-        // AutoShift Helper- &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro - TailorKey
-        AS_Shifted_v1_TKZ: AS_Shifted_v1_TKZ {
-            label = "&AS_SHIFTED_V1_TKZ";
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            tap-ms = <0>;
-            wait-ms = <0>;
-            bindings = <&macro_press>
-                , <&kp LSHFT>
-                , <&macro_tap>
-                , <&macro_param_1to1>
-                , <&kp MACRO_PLACEHOLDER>
-                , <&macro_release>
-                , <&kp LSHFT>;
-        };
-
-        // AutoShift (Assign &AS to a Key) - &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro - TailorKey
-        AS_v1_TKZ: AS_v1_TKZ {
-            label = "&AS_V1_TKZ";
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            tap-ms = <0>;
-            wait-ms = <0>;
-            bindings = <&macro_press>
-                , <&macro_param_1to1>
-                , <&macro_param_1to2>
-                , <&AS_HT_v2_TKZ MACRO_PLACEHOLDER MACRO_PLACEHOLDER>
-                , <&macro_pause_for_release>
-                , <&macro_release>
-                , <&macro_param_1to1>
-                , <&macro_param_1to2>
-                , <&AS_HT_v2_TKZ MACRO_PLACEHOLDER MACRO_PLACEHOLDER>;
-        };
-
         // Cursor Layer - Extent Line (seq) - TailorKey
         cur_EXTEND_LINE_v1_TKZ: cur_EXTEND_LINE_v1_TKZ {
             label = "&CUR_EXTEND_LINE_V1_TKZ";
@@ -804,7 +769,7 @@
                 , <&kp LGUI>
                 , <&kp RGUI>
                 , <&macro_tap>
-                , <&kp SEMI>
+                , <&kp DE_OE>
                 , <&macro_tap>
                 , <&macro_param_1to1>
                 , <&kp A>;
@@ -912,16 +877,6 @@
 / {
     behaviors {
 
-
-        // AutoShift Helper - &AS main macro is chained to &AS_HT hold tap and &AS_Shifted macro. For faster typists, it is recommended to decrease the tapping-term-ms value. A suggested value is 135 ms.
-        // More: https://github.com/nickcoutsos/keymap-editor/wiki/Autoshift-using-ZMK-behaviors
-        AS_HT_v2_TKZ: AS_HT_v2_TKZ {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            tapping-term-ms = <190>;
-            bindings = <&AS_Shifted_v1_TKZ>, <&kp>;
-            flavor = "tap-preferred";
-        };
 
         // HRM_left_index_middy_bilateral -> &kp - &HRM_left_index_tap - TailorKey
         HRM_left_index_middy_v1B_TKZ: HRM_left_index_middy_v1B_TKZ {
@@ -1384,7 +1339,7 @@
             timeout-ms = <50>;
             key-positions = <POS_RH_C5R1 POS_RH_C5R2>;
             bindings = <&kp F11>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // F12 on RH_C6 and RH_R1+R2 - TailorKey
@@ -1392,7 +1347,7 @@
             timeout-ms = <50>;
             key-positions = <POS_RH_C6R1 POS_RH_C6R2>;
             bindings = <&kp F12>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_alt_tab_switcher_left
@@ -1400,7 +1355,7 @@
         combo_left_alt_tab_switcher_v1_TKZ {
             key-positions = <POS_LH_T4 POS_LH_T1>;
             bindings = <&mod_tab_chord_v2_TKZ LALT LAYER_Cursor>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_ctrl_tab_switcher_left
@@ -1408,7 +1363,7 @@
         combo_left_ctrl_tab_switcher_v1_TKZ {
             key-positions = <POS_LH_T2 POS_LH_T5>;
             bindings = <&mod_tab_chord_v2_TKZ LCTRL LAYER_Cursor>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - meh_ACS_right
@@ -1416,42 +1371,42 @@
         combo_right_meh_ACS_v1_TKZ {
             key-positions = <POS_RH_T2 POS_RH_T5>;
             bindings = <&kp LA(LC(LSHFT))>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_caps_lock_right
         combo_right_caps_lock_v1_TKZ {
             key-positions = <POS_RH_T2 POS_RH_T6>;
             bindings = <&kp CAPS>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_caps_lock_left
         combo_left_caps_lock_v1_TKZ {
             key-positions = <POS_LH_T6 POS_LH_T2>;
             bindings = <&kp CAPS>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_caps_word_left
         combo_left_caps_word_v1_TKZ {
             key-positions = <POS_LH_T5 POS_LH_T4>;
             bindings = <&caps_word>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_caps_word_right
         combo_right_caps_word_v1_TKZ {
             key-positions = <POS_RH_T5 POS_RH_T4>;
             bindings = <&caps_word>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
 
         // GE - combo_win_tab_switcher_left
         combo_left_win_tab_switcher_v1_TKZ {
             key-positions = <POS_LH_T1 POS_LH_T6>;
             bindings = <&mod_tab_chord_v2_TKZ LGUI LAYER_Cursor>;
-            layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
+            layers = <LAYER_HRM_WinLinx>;
         };
     };
 };
@@ -1467,20 +1422,9 @@
                &kp F1                          &kp F2                         &kp F3                           &kp F4                           &kp F5                                                                                                                                                                             &kp F6                            &kp F7                          &kp F8                              &kp F9    &kp F10
             &kp GRAVE                          &kp N1                         &kp N2                           &kp N3                           &kp N4  &kp N5                                                                                                                                   &kp N6                            &kp N7                            &kp N8                          &kp N9                              &kp N0  &kp MINUS
               &kp TAB                           &kp Q                          &kp W                            &kp E                            &kp R   &kp T                                                                                                                                    &kp Y                             &kp U                             &kp I                           &kp O                               &kp P   &kp DE_UE
-              &kp ESC  &HRM_left_pinky_v1B_TKZ LALT A  &HRM_left_ring_v1B_TKZ LGUI S  &HRM_left_middy_v1B_TKZ LCTRL D  &HRM_left_index_v1B_TKZ LSHFT F   &kp G                                                                                                                                    &kp H  &HRM_right_index_v1B_TKZ RSHFT J  &HRM_right_middy_v1B_TKZ RCTRL K  &HRM_right_ring_v1B_TKZ RGUI L  &HRM_right_pinky_v1B_TKZ LALT SEMI    &kp SQT
+              &kp ESC  &HRM_left_pinky_v1B_TKZ LALT A  &HRM_left_ring_v1B_TKZ LGUI S  &HRM_left_middy_v1B_TKZ LCTRL D  &HRM_left_index_v1B_TKZ LSHFT F   &kp G                                                                                                                                    &kp H  &HRM_right_index_v1B_TKZ RSHFT J  &HRM_right_middy_v1B_TKZ RCTRL K  &HRM_right_ring_v1B_TKZ RGUI L  &HRM_right_pinky_v1B_TKZ LALT DE_OE  &kp DE_AE
       &kp NON_US_BSLH                           &kp Z                          &kp X                            &kp C                            &kp V   &kp B                        &kp LSHFT  &kp LCTRL     &none  &kp LGUI                      &kp RCTRL                         &kp RSHFT   &kp N                             &kp M                         &kp COMMA                         &kp DOT                            &kp FSLH  &kp DE_HASH
  &magic LAYER_Magic 0                        &kp HOME                        &kp END                         &kp LEFT                        &kp RIGHT          &thumb_v2_TKZ LAYER_Cursor BSPC    &thumb_mt_TKZ LGUI DEL  &kp LALT  &kp RALT  &thumb_v2_TKZ LAYER_Mouse RET  &space_v3_TKZ LAYER_Symbol SPACE                                    &kp UP                          &kp DOWN                     &kp DE_PLUS                          &kp PG_DN  &kp PG_UP
-            >;
-        };
-
-        layer_Autoshift {
-            bindings = <
-               &trans         &trans         &trans         &trans         &trans                                                                                       &trans            &trans           &trans           &trans            &trans
-     &AS_v1_TKZ EQUAL  &AS_v1_TKZ N1  &AS_v1_TKZ N2  &AS_v1_TKZ N3  &AS_v1_TKZ N4  &AS_v1_TKZ N5                                                  &AS_v1_TKZ N6  &AS_v1_TKZ N7     &AS_v1_TKZ N8    &AS_v1_TKZ N9    &AS_v1_TKZ N0  &AS_v1_TKZ MINUS
-               &trans   &AS_v1_TKZ Q   &AS_v1_TKZ W   &AS_v1_TKZ E   &AS_v1_TKZ R   &AS_v1_TKZ T                                                   &AS_v1_TKZ Y   &AS_v1_TKZ U      &AS_v1_TKZ I     &AS_v1_TKZ O     &AS_v1_TKZ P   &AS_v1_TKZ BSLH
-               &trans   &AS_v1_TKZ A   &AS_v1_TKZ S   &AS_v1_TKZ D   &AS_v1_TKZ F   &AS_v1_TKZ G                                                   &AS_v1_TKZ H   &AS_v1_TKZ J      &AS_v1_TKZ K     &AS_v1_TKZ L  &AS_v1_TKZ SEMI    &AS_v1_TKZ SQT
-     &AS_v1_TKZ GRAVE   &AS_v1_TKZ Z   &AS_v1_TKZ X   &AS_v1_TKZ C   &AS_v1_TKZ V   &AS_v1_TKZ B  &trans  &trans  &trans  &trans  &trans  &trans   &AS_v1_TKZ N   &AS_v1_TKZ M  &AS_v1_TKZ COMMA   &AS_v1_TKZ DOT  &AS_v1_TKZ FSLH            &trans
- &magic LAYER_Magic 0         &trans         &trans         &trans         &trans                 &trans  &trans  &trans  &trans  &trans  &trans                        &trans            &trans  &AS_v1_TKZ LBKT  &AS_v1_TKZ RBKT            &trans
             >;
         };
 
@@ -1489,7 +1433,7 @@
     &HRM_left_pinky_tap_v1B_TKZ F1  &HRM_left_pinky_tap_v1B_TKZ F2       &HRM_left_pinky_tap_v1B_TKZ F3         &HRM_left_pinky_tap_v1B_TKZ F4         &HRM_left_pinky_tap_v1B_TKZ F5                                                                                          &trans  &trans  &trans    &trans  &trans
  &HRM_left_pinky_tap_v1B_TKZ EQUAL  &HRM_left_pinky_tap_v1B_TKZ N1       &HRM_left_pinky_tap_v1B_TKZ N2         &HRM_left_pinky_tap_v1B_TKZ N3         &HRM_left_pinky_tap_v1B_TKZ N4  &HRM_left_pinky_tap_v1B_TKZ N5                                                  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans   &HRM_left_pinky_tap_v1B_TKZ Q        &HRM_left_pinky_tap_v1B_TKZ W          &HRM_left_pinky_tap_v1B_TKZ E          &HRM_left_pinky_tap_v1B_TKZ R   &HRM_left_pinky_tap_v1B_TKZ T                                                  &trans  &trans  &trans  &trans    &trans  &trans
-                            &trans                           &none  &HRM_left_pinky_ring_v1B_TKZ LGUI S  &HRM_left_pinky_middy_v1B_TKZ LCTRL D  &HRM_left_pinky_index_v1B_TKZ LSHFT F   &HRM_left_pinky_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp SEMI  &trans
+                            &trans                           &none  &HRM_left_pinky_ring_v1B_TKZ LGUI S  &HRM_left_pinky_middy_v1B_TKZ LCTRL D  &HRM_left_pinky_index_v1B_TKZ LSHFT F   &HRM_left_pinky_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp DE_OE  &trans
                             &trans   &HRM_left_pinky_tap_v1B_TKZ Z        &HRM_left_pinky_tap_v1B_TKZ X          &HRM_left_pinky_tap_v1B_TKZ C          &HRM_left_pinky_tap_v1B_TKZ V   &HRM_left_pinky_tap_v1B_TKZ B  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans                          &trans                               &trans                                 &trans                                 &trans                                  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans    &trans  &trans
             >;
@@ -1500,7 +1444,7 @@
     &HRM_left_ring_tap_v1B_TKZ F1        &HRM_left_ring_tap_v1B_TKZ F2  &HRM_left_ring_tap_v1B_TKZ F3         &HRM_left_ring_tap_v1B_TKZ F4         &HRM_left_ring_tap_v1B_TKZ F5                                                                                         &trans  &trans  &trans    &trans  &trans
  &HRM_left_ring_tap_v1B_TKZ EQUAL        &HRM_left_ring_tap_v1B_TKZ N1  &HRM_left_ring_tap_v1B_TKZ N2         &HRM_left_ring_tap_v1B_TKZ N3         &HRM_left_ring_tap_v1B_TKZ N4  &HRM_left_ring_tap_v1B_TKZ N5                                                  &trans  &trans  &trans  &trans    &trans  &trans
                            &trans         &HRM_left_ring_tap_v1B_TKZ Q   &HRM_left_ring_tap_v1B_TKZ W          &HRM_left_ring_tap_v1B_TKZ E          &HRM_left_ring_tap_v1B_TKZ R   &HRM_left_ring_tap_v1B_TKZ T                                                  &trans  &trans  &trans  &trans    &trans  &trans
-                           &trans  &HRM_left_ring_pinky_v1B_TKZ LALT A                          &none  &HRM_left_ring_middy_v1B_TKZ LCTRL D  &HRM_left_ring_index_v1B_TKZ LSHFT F   &HRM_left_ring_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp SEMI  &trans
+                           &trans  &HRM_left_ring_pinky_v1B_TKZ LALT A                          &none  &HRM_left_ring_middy_v1B_TKZ LCTRL D  &HRM_left_ring_index_v1B_TKZ LSHFT F   &HRM_left_ring_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp DE_OE  &trans
                            &trans         &HRM_left_ring_tap_v1B_TKZ Z   &HRM_left_ring_tap_v1B_TKZ X          &HRM_left_ring_tap_v1B_TKZ C          &HRM_left_ring_tap_v1B_TKZ V   &HRM_left_ring_tap_v1B_TKZ B  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans
                            &trans                               &trans                         &trans                                &trans                                &trans                                 &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans    &trans  &trans
             >;
@@ -1511,7 +1455,7 @@
     &HRM_left_middy_tap_v1B_TKZ F1        &HRM_left_middy_tap_v1B_TKZ F2       &HRM_left_middy_tap_v1B_TKZ F3  &HRM_left_middy_tap_v1B_TKZ F4         &HRM_left_middy_tap_v1B_TKZ F5                                                                                          &trans  &trans  &trans    &trans  &trans
  &HRM_left_middy_tap_v1B_TKZ EQUAL        &HRM_left_middy_tap_v1B_TKZ N1       &HRM_left_middy_tap_v1B_TKZ N2  &HRM_left_middy_tap_v1B_TKZ N3         &HRM_left_middy_tap_v1B_TKZ N4  &HRM_left_middy_tap_v1B_TKZ N5                                                  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans         &HRM_left_middy_tap_v1B_TKZ Q        &HRM_left_middy_tap_v1B_TKZ W   &HRM_left_middy_tap_v1B_TKZ E          &HRM_left_middy_tap_v1B_TKZ R   &HRM_left_middy_tap_v1B_TKZ T                                                  &trans  &trans  &trans  &trans    &trans  &trans
-                            &trans  &HRM_left_middy_pinky_v1B_TKZ LALT A  &HRM_left_middy_ring_v1B_TKZ LGUI S                           &none  &HRM_left_middy_index_v1B_TKZ LSHFT F   &HRM_left_middy_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp SEMI  &trans
+                            &trans  &HRM_left_middy_pinky_v1B_TKZ LALT A  &HRM_left_middy_ring_v1B_TKZ LGUI S                           &none  &HRM_left_middy_index_v1B_TKZ LSHFT F   &HRM_left_middy_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp DE_OE  &trans
                             &trans         &HRM_left_middy_tap_v1B_TKZ Z        &HRM_left_middy_tap_v1B_TKZ X   &HRM_left_middy_tap_v1B_TKZ C          &HRM_left_middy_tap_v1B_TKZ V   &HRM_left_middy_tap_v1B_TKZ B  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans                                &trans                               &trans                          &trans                                 &trans                                  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans    &trans  &trans
             >;
@@ -1522,7 +1466,7 @@
     &HRM_left_index_tap_v1B_TKZ F1        &HRM_left_index_tap_v1B_TKZ F2     &HRM_left_index_tap_v1B_TKZ F3         &HRM_left_index_tap_v1B_TKZ F4  &HRM_left_index_tap_v1B_TKZ F5                                                                                          &trans  &trans  &trans    &trans  &trans
  &HRM_left_index_tap_v1B_TKZ EQUAL        &HRM_left_index_tap_v1B_TKZ N1     &HRM_left_index_tap_v1B_TKZ N2         &HRM_left_index_tap_v1B_TKZ N3  &HRM_left_index_tap_v1B_TKZ N4  &HRM_left_index_tap_v1B_TKZ N5                                                  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans         &HRM_left_index_tap_v1B_TKZ Q      &HRM_left_index_tap_v1B_TKZ W          &HRM_left_index_tap_v1B_TKZ E   &HRM_left_index_tap_v1B_TKZ R   &HRM_left_index_tap_v1B_TKZ T                                                  &trans  &trans  &trans  &trans    &trans  &trans
-                            &trans  &HRM_left_index_pinky_v1B_TKZ LALT A  &HRM_left_index_ringv1_TKZ LGUI S  &HRM_left_index_middy_v1B_TKZ LCTRL D                           &none   &HRM_left_index_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp SEMI  &trans
+                            &trans  &HRM_left_index_pinky_v1B_TKZ LALT A  &HRM_left_index_ringv1_TKZ LGUI S  &HRM_left_index_middy_v1B_TKZ LCTRL D                           &none   &HRM_left_index_tap_v1B_TKZ G                                                  &trans   &kp J   &kp K   &kp L  &kp DE_OE  &trans
                             &trans         &HRM_left_index_tap_v1B_TKZ Z      &HRM_left_index_tap_v1B_TKZ X          &HRM_left_index_tap_v1B_TKZ C   &HRM_left_index_tap_v1B_TKZ V   &HRM_left_index_tap_v1B_TKZ B  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans
                             &trans                                &trans                             &trans                                 &trans                          &trans                                  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans    &trans  &trans
             >;
@@ -1533,7 +1477,7 @@
  &trans  &trans  &trans  &trans  &trans                                                                                           &HRM_right_index_tap_v1B_TKZ F6         &HRM_right_index_tap_v1B_TKZ F7       &HRM_right_index_tap_v1B_TKZ F8           &HRM_right_index_tap_v1B_TKZ F9    &HRM_right_index_tap_v1B_TKZ F10
  &trans  &trans  &trans  &trans  &trans  &trans                                                  &HRM_right_index_tap_v1B_TKZ N6  &HRM_right_index_tap_v1B_TKZ N7         &HRM_right_index_tap_v1B_TKZ N8       &HRM_right_index_tap_v1B_TKZ N9           &HRM_right_index_tap_v1B_TKZ N0  &HRM_right_index_tap_v1B_TKZ MINUS
  &trans  &trans  &trans  &trans  &trans  &trans                                                   &HRM_right_index_tap_v1B_TKZ Y   &HRM_right_index_tap_v1B_TKZ U          &HRM_right_index_tap_v1B_TKZ I        &HRM_right_index_tap_v1B_TKZ O            &HRM_right_index_tap_v1B_TKZ P   &HRM_right_index_tap_v1B_TKZ BSLH
- &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_index_tap_v1B_TKZ H                            &none  &HRM_right_index_middy_v1B_TKZ RCTRL K  &HRM_right_index_ring_v1B_TKZ RGUI L  &HRM_right_index_pinky_v1B_TKZ LALT SEMI    &HRM_right_index_tap_v1B_TKZ SQT
+ &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_index_tap_v1B_TKZ H                            &none  &HRM_right_index_middy_v1B_TKZ RCTRL K  &HRM_right_index_ring_v1B_TKZ RGUI L  &HRM_right_index_pinky_v1B_TKZ LALT DE_OE  &HRM_right_index_tap_v1B_TKZ DE_AE
  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &HRM_right_index_tap_v1B_TKZ N   &HRM_right_index_tap_v1B_TKZ M      &HRM_right_index_tap_v1B_TKZ COMMA      &HRM_right_index_tap_v1B_TKZ DOT                                    &trans                              &trans
  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans                                                            &trans                                  &trans                                &trans                                    &trans                              &trans
             >;
@@ -1544,7 +1488,7 @@
  &trans  &trans  &trans  &trans  &trans                                                                                                  &HRM_right_middy_tap_v1B_TKZ F6     &HRM_right_middy_tap_v1B_TKZ F7       &HRM_right_middy_tap_v1B_TKZ F8           &HRM_right_middy_tap_v1B_TKZ F9    &HRM_right_middy_tap_v1B_TKZ F10
  &trans  &trans  &trans  &trans  &trans  &trans                                                  &HRM_right_middy_tap_v1B_TKZ N6         &HRM_right_middy_tap_v1B_TKZ N7     &HRM_right_middy_tap_v1B_TKZ N8       &HRM_right_middy_tap_v1B_TKZ N9           &HRM_right_middy_tap_v1B_TKZ N0  &HRM_right_middy_tap_v1B_TKZ MINUS
  &trans  &trans  &trans  &trans  &trans  &trans                                                   &HRM_right_middy_tap_v1B_TKZ Y          &HRM_right_middy_tap_v1B_TKZ U      &HRM_right_middy_tap_v1B_TKZ I        &HRM_right_middy_tap_v1B_TKZ O            &HRM_right_middy_tap_v1B_TKZ P   &HRM_right_middy_tap_v1B_TKZ BSLH
- &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_middy_tap_v1B_TKZ H  &HRM_right_middy_index_v1B_TKZ RSHFT J                               &none  &HRM_right_middy_ring_v1B_TKZ RGUI L  &HRM_right_middy_pinky_v1B_TKZ LALT SEMI    &HRM_right_middy_tap_v1B_TKZ SQT
+ &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_middy_tap_v1B_TKZ H  &HRM_right_middy_index_v1B_TKZ RSHFT J                               &none  &HRM_right_middy_ring_v1B_TKZ RGUI L  &HRM_right_middy_pinky_v1B_TKZ LALT DE_OE  &HRM_right_middy_tap_v1B_TKZ DE_AE
  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &HRM_right_middy_tap_v1B_TKZ N          &HRM_right_middy_tap_v1B_TKZ M  &HRM_right_middy_tap_v1B_TKZ COMMA      &HRM_right_middy_tap_v1B_TKZ DOT                                    &trans                              &trans
  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans                              &trans                                &trans                                    &trans                              &trans
             >;
@@ -1555,7 +1499,7 @@
  &trans  &trans  &trans  &trans  &trans                                                                                                 &HRM_right_ring_tap_v1B_TKZ F6         &HRM_right_ring_tap_v1B_TKZ F7   &HRM_right_ring_tap_v1B_TKZ F8           &HRM_right_ring_tap_v1B_TKZ F9    &HRM_right_ring_tap_v1B_TKZ F10
  &trans  &trans  &trans  &trans  &trans  &trans                                                  &HRM_right_ring_tap_v1B_TKZ N6         &HRM_right_ring_tap_v1B_TKZ N7         &HRM_right_ring_tap_v1B_TKZ N8   &HRM_right_ring_tap_v1B_TKZ N9           &HRM_right_ring_tap_v1B_TKZ N0  &HRM_right_ring_tap_v1B_TKZ MINUS
  &trans  &trans  &trans  &trans  &trans  &trans                                                   &HRM_right_ring_tap_v1B_TKZ Y          &HRM_right_ring_tap_v1B_TKZ U          &HRM_right_ring_tap_v1B_TKZ I    &HRM_right_ring_tap_v1B_TKZ O            &HRM_right_ring_tap_v1B_TKZ P   &HRM_right_ring_tap_v1B_TKZ BSLH
- &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_ring_tap_v1B_TKZ H  &HRM_right_ring_index_v1B_TKZ RSHFT J  &HRM_right_ring_middy_v1B_TKZ RCTRL K                            &none  &HRM_right_ring_pinky_v1B_TKZ LALT SEMI    &HRM_right_ring_tap_v1B_TKZ SQT
+ &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_ring_tap_v1B_TKZ H  &HRM_right_ring_index_v1B_TKZ RSHFT J  &HRM_right_ring_middy_v1B_TKZ RCTRL K                            &none  &HRM_right_ring_pinky_v1B_TKZ LALT DE_OE  &HRM_right_ring_tap_v1B_TKZ DE_AE
  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &HRM_right_ring_tap_v1B_TKZ N          &HRM_right_ring_tap_v1B_TKZ M      &HRM_right_ring_tap_v1B_TKZ COMMA  &HRM_right_ring_tap_v1B_TKZ DOT                                   &trans                             &trans
  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans                                                                 &trans                                 &trans                           &trans                                   &trans                             &trans
             >;
@@ -1566,7 +1510,7 @@
  &trans  &trans  &trans  &trans  &trans                                                                                                  &HRM_right_pinky_tap_v1B_TKZ F6         &HRM_right_pinky_tap_v1B_TKZ F7       &HRM_right_pinky_tap_v1B_TKZ F8  &HRM_right_pinky_tap_v1B_TKZ F9    &HRM_right_pinky_tap_v1B_TKZ F10
  &trans  &trans  &trans  &trans  &trans  &trans                                                  &HRM_right_pinky_tap_v1B_TKZ N6         &HRM_right_pinky_tap_v1B_TKZ N7         &HRM_right_pinky_tap_v1B_TKZ N8       &HRM_right_pinky_tap_v1B_TKZ N9  &HRM_right_pinky_tap_v1B_TKZ N0  &HRM_right_pinky_tap_v1B_TKZ MINUS
  &trans  &trans  &trans  &trans  &trans  &trans                                                   &HRM_right_pinky_tap_v1B_TKZ Y          &HRM_right_pinky_tap_v1B_TKZ U          &HRM_right_pinky_tap_v1B_TKZ I        &HRM_right_pinky_tap_v1B_TKZ O   &HRM_right_pinky_tap_v1B_TKZ P   &HRM_right_pinky_tap_v1B_TKZ BSLH
- &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_pinky_tap_v1B_TKZ H  &HRM_right_pinky_index_v1B_TKZ RSHFT J  &HRM_right_pinky_middy_v1B_TKZ RCTRL K  &HRM_right_pinky_ring_v1B_TKZ RGUI L                            &none    &HRM_right_pinky_tap_v1B_TKZ SQT
+ &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                   &HRM_right_pinky_tap_v1B_TKZ H  &HRM_right_pinky_index_v1B_TKZ RSHFT J  &HRM_right_pinky_middy_v1B_TKZ RCTRL K  &HRM_right_pinky_ring_v1B_TKZ RGUI L                            &none    &HRM_right_pinky_tap_v1B_TKZ DE_AE
  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &HRM_right_pinky_tap_v1B_TKZ N          &HRM_right_pinky_tap_v1B_TKZ M      &HRM_right_pinky_tap_v1B_TKZ COMMA      &HRM_right_pinky_tap_v1B_TKZ DOT                           &trans                              &trans
  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans                                  &trans                                &trans                           &trans                              &trans
             >;
@@ -1641,7 +1585,7 @@
         layer_Magic {
             bindings = <
                  &none            &none             &none            &none            &none                                                                                      &none   &none   &none  &bt BT_CLR  &bt BT_CLR_ALL
- &to LAYER_HRM_WinLinx  &none  &none             &none  &none  &to LAYER_Autoshift   &bt_0  &bt_1  &bt_2  &bt_3  &out OUT_USB  &none
+ &to LAYER_HRM_WinLinx  &none  &none  &none  &none  &none   &bt_0  &bt_1  &bt_2  &bt_3  &out OUT_USB  &none
  &rgb_ug RGB_STATUS  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG   &none  &none  &none  &bt BT_CLR  &bt BT_CLR_ALL  &none
            &bootloader  &rgb_ug RGB_SPD   &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD      &rgb_ug RGB_EFF                                                         &none   &none   &none   &none       &none     &bootloader
             &sys_reset            &none             &none            &none            &none                &none   &bt_2   &bt_3         &none   &none   &none   &none   &none   &none   &none   &none       &none      &sys_reset

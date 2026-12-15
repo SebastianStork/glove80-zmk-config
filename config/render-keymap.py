@@ -22,8 +22,8 @@ GERMAN_KEYS = {
     "RCTRL": "Ctrl", "LSHFT": "Shift", "RSHFT": "Shift",
 }
 DE_SYMBOLS = dict(zip(
-    "UE ACUTE HASH GRV LPRN RPRN SEMI COMMA AMPS LBRC LCBR RCBR RBRC QMRK DOT EXCL CIRCUM EQL UNDS DLR ASTR TILD LT PIPE MINUS GT SLSH DQT QUOT BSLS PLUS PERC COL AT".split(),
-    "Ü ´ # ` ( ) ; , & [ { } ] ? . ! ^ = _ $ * ~ < | - > / \" ' \\ + % : @".split(),
+    "UE OE AE ACUTE HASH GRV LPRN RPRN SEMI COMMA AMPS LBRC LCBR RCBR RBRC QMRK DOT EXCL CIRCUM EQL UNDS DLR ASTR TILD LT PIPE MINUS GT SLSH DQT QUOT BSLS PLUS PERC COL AT".split(),
+    "Ü Ö Ä ´ # ` ( ) ; , & [ { } ] ? . ! ^ = _ $ * ~ < | - > / \" ' \\ + % : @".split(),
     strict=True,
 ))
 MODIFIERS = {"LC": "Ctrl", "RC": "Ctrl", "LS": "Shift", "RS": "Shift", "LA": "Alt",

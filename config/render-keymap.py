@@ -8,12 +8,16 @@ import sys
 from pathlib import Path
 
 
-LAYERS = {"HRM_WinLinx": "Base", "Cursor": "Cursor", "Symbol": "Symbol", "Magic": "Meta"}
+LAYERS = {"HRM_WinLinx": "Base", "Cursor": "Cursor", "Symbol": "Symbol", "Mouse": "Mouse", "Magic": "Meta"}
+MOUSE_BUTTONS = {"LCLK": "Left click", "MCLK": "Middle click", "RCLK": "Right click",
+                 "MB4": "Mouse 4", "MB5": "Mouse 5"}
+MOUSE_SPEEDS = {"LAYER_MouseSlow": "Slow", "LAYER_MouseFast": "Fast", "LAYER_MouseWarp": "Warp"}
 GERMAN_KEYS = {
     "Y": "Z", "Z": "Y", "GRAVE": "^", "MINUS": "ß", "EQUAL": "´", "LBKT": "Ü",
     "RBKT": "+", "BSLH": "#", "SEMI": "Ö", "SQT": "Ä", "FSLH": "-", "NON_US_BSLH": "<",
     "COMMA": ",", "DOT": ".", "RET": "Enter", "BSPC": "Backspace", "DEL": "Delete",
     "PG_UP": "PgUp", "PG_DN": "PgDn", "LEFT": "←", "DOWN": "↓", "UP": "↑", "RIGHT": "→",
+    "K_APP": "Menu",
     "LALT": "Alt", "RALT": "AltGr", "LGUI": "Super", "RGUI": "Super", "LCTRL": "Ctrl",
     "RCTRL": "Ctrl", "LSHFT": "Shift", "RSHFT": "Shift",
 }
@@ -60,6 +64,14 @@ def legend(binding):
         return "Lower", "2×: lock"
     if behavior == "to":
         return f"To {layer_label(args[0])}", ""
+    if behavior == "mo":
+        return MOUSE_SPEEDS.get(args[0], layer_label(args[0])), "Hold"
+    if behavior == "mkp":
+        return MOUSE_BUTTONS.get(args[0], args[0]), ""
+    if behavior in {"mmv", "msc"}:
+        prefix = "Move" if behavior == "mmv" else "Scroll"
+        direction = args[0].removeprefix("MOVE_").removeprefix("SCRL_")
+        return f"{prefix} {key_label(direction)}", ""
     if behavior == "sk":
         return f"Sticky {key_label(args[0])}", ""
     if behavior in {"bt_0", "bt_1", "bt_2", "bt_3"}:

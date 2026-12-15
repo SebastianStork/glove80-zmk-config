@@ -1661,10 +1661,10 @@
             bindings = <
   &none           &none                &none                &none                &none                                                                                                                     &none                &none                &none            &none     &none
   &none           &none                &none                &none                &none           &none                                                                                &none                &none                &none                &none            &none     &none
-  &none           &none       &msc SCRL_LEFT         &mmv MOVE_UP      &msc SCRL_RIGHT           &none                                                                       &msc SCRL_LEFT            &mkp LCLK            &mkp MCLK            &mkp RCLK  &msc SCRL_RIGHT     &none
-  &none    &msc SCRL_UP       &mmv MOVE_LEFT       &mmv MOVE_DOWN      &mmv MOVE_RIGHT    &msc SCRL_UP                                                                         &msc SCRL_UP  &mo LAYER_MouseFast  &mo LAYER_MouseWarp  &mo LAYER_MouseSlow        &kp K_APP  &mkp MB4
-  &none  &msc SCRL_DOWN  &mo LAYER_MouseSlow  &mo LAYER_MouseWarp  &mo LAYER_MouseFast  &msc SCRL_DOWN  &mkp MCLK  &kp K_APP  &mkp MB5  &kp LC(X)  &kp LC(C)  &kp LC(LC(V))  &msc SCRL_DOWN       &mmv MOVE_LEFT         &mmv MOVE_UP       &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &mkp MB5
-  &none           &none            &kp LC(X)            &kp LC(C)            &kp LC(V)                  &mkp LCLK  &mkp RCLK  &mkp MB4      &none      &none          &none                            &kp RSHFT            &kp RCTRL             &kp RALT         &kp RGUI     &none
+  &none &none &none &none &none &none                                                  &none &none &none &none &none &none
+  &none &none &none &none &none &none                                                  &none &none &none &none &none &none
+  &none &none &none &none &none &none   &none &none &none &none &none &none             &none &none &none &none &none &none
+  &none &none &none &none &none         &mkp LCLK &mkp RCLK &mkp MCLK &none &none &none       &none &none &none &none &none
             >;
         };
 

@@ -89,33 +89,40 @@
 #define LAYER_Lower 0
 #endif
 
-/* Go60 touchpads: use MoErgo's stock pointer, scroll, and click mapping. */
+/* Go60 touchpads: TailorKey behavior with tuned pointer and scroll gains. */
 #if KB_TYPE == KB_TYPE_GO_60
-#include <zephyr/dt-bindings/input/input-event-codes.h>
-
-/ {
-    input_processors {
-        zip_click_to_right_click_mapper: zip_click_to_right_click_mapper {
-            compatible = "zmk,input-processor-code-mapper";
-            #input-processor-cells = <0>;
-            type = <INPUT_EV_KEY>;
-            map = <INPUT_BTN_0 INPUT_BTN_1>;
-        };
+&cirque_lh_listener {
+    // Convert motion to wheel events before applying the scroll gain.
+    input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>,
+                       <&zip_temp_layer LAYER_Mouse 250>;
+    slow {
+        layers = <LAYER_MouseSlow>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 32>;
+    };
+    fast {
+        layers = <LAYER_MouseFast>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 8>;
+    };
+    warp {
+        layers = <LAYER_MouseWarp>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 4>;
     };
 };
 
 &cirque_rh_listener {
-    input-processors = <&zip_xy_scaler 3 1>;
-    // Use our Symbol layer in place of the stock SymbolNav layer.
-    symbol {
-        layers = <LAYER_Symbol>;
-        input-processors = <&zip_xy_scaler 9 1>;
+    input-processors = <&zip_xy_scaler 3 1>, <&zip_temp_layer LAYER_Mouse 250>;
+    slow {
+        layers = <LAYER_MouseSlow>;
+        input-processors = <&zip_xy_scaler 1 1>;
     };
-};
-
-&cirque_lh_listener {
-    input-processors = <&zip_xy_to_scroll_mapper>, <&zip_xy_scaler 1 8>,
-                       <&zip_click_to_right_click_mapper>;
+    fast {
+        layers = <LAYER_MouseFast>;
+        input-processors = <&zip_xy_scaler 4 1>;
+    };
+    warp {
+        layers = <LAYER_MouseWarp>;
+        input-processors = <&zip_xy_scaler 6 1>;
+    };
 };
 #endif
 

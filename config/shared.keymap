@@ -36,25 +36,6 @@
 #define CONCAT_(a, b) a##b
 #define CONCAT(a, b) CONCAT_(a, b)
 
-#define ZMK_BEHAVIOR_CORE_tap_dance  \
-    compatible = "zmk,behavior-tap-dance"; \
-    #binding-cells = <0>
-
-#define ZMK_BEHAVIOR(name, type, ...) \
-    name: name { \
-        ZMK_BEHAVIOR_CORE_ ## type; \
-        __VA_ARGS__ \
-    };
-
-#define ZMK_TAP_DANCE(name, ...) \
-    ZMK_BEHAVIOR(name, tap_dance, __VA_ARGS__)
-
-#define ZMK_TD_LAYER(name, layer) \
-    ZMK_TAP_DANCE(name, \
-        tapping-term-ms = <200>; \
-        bindings = <&mo layer>, <&to layer>; \
-)
-
 /* Environment and metadata defines */
 #define KB_TYPE_GLOVE_80 1
 #define KB_TYPE_GO_60    2
@@ -64,30 +45,22 @@
 
 /* Automatically generated layer name defines */
 #define LAYER_HRM_WinLinx 0
-#define LAYER_Typing 1
-#define LAYER_Autoshift 2
-#define LAYER_LeftPinky 3
-#define LAYER_LeftRingy 4
-#define LAYER_LeftMiddy 5
-#define LAYER_LeftIndex 6
-#define LAYER_RightIndex 7
-#define LAYER_RightMiddy 8
-#define LAYER_RightRingy 9
-#define LAYER_RightPinky 10
-#define LAYER_Gaming 11
-#define LAYER_Cursor 12
-#define LAYER_Symbol 13
-#define LAYER_Mouse 14
-#define LAYER_MouseSlow 15
-#define LAYER_MouseFast 16
-#define LAYER_MouseWarp 17
-#define LAYER_Lower 18
-#define LAYER_Magic 19
-
-/* To deal with the situation where there is no Lower layer, to keep &lower happy */
-#ifndef LAYER_Lower
-#define LAYER_Lower 0
-#endif
+#define LAYER_Autoshift 1
+#define LAYER_LeftPinky 2
+#define LAYER_LeftRingy 3
+#define LAYER_LeftMiddy 4
+#define LAYER_LeftIndex 5
+#define LAYER_RightIndex 6
+#define LAYER_RightMiddy 7
+#define LAYER_RightRingy 8
+#define LAYER_RightPinky 9
+#define LAYER_Cursor 10
+#define LAYER_Symbol 11
+#define LAYER_Mouse 12
+#define LAYER_MouseSlow 13
+#define LAYER_MouseFast 14
+#define LAYER_MouseWarp 15
+#define LAYER_Magic 16
 
 /* Go60 touchpads: TailorKey behavior with tuned pointer and scroll gains. */
 #if KB_TYPE == KB_TYPE_GO_60
@@ -164,12 +137,6 @@
 };
 
 /* System behavior and Macros */
-/ {
-    behaviors {
-        ZMK_TD_LAYER(lower, LAYER_Lower)
-    };
-};
-
 / {
     macros {
         rgb_ug_status_macro: rgb_ug_status_macro {
@@ -1452,14 +1419,6 @@
             layers = <LAYER_HRM_WinLinx LAYER_Autoshift>;
         };
 
-        // GE - combo_gaming_layer_toggle
-        combo_gaming_layer_toggle_v1_TKZ {
-            timeout-ms = <50>;
-            key-positions = <POS_LH_C1R5 POS_LH_C2R6>;
-            bindings = <&tog LAYER_Gaming>;
-            layers = <LAYER_HRM_WinLinx LAYER_Gaming>;
-        };
-
         // GE - combo_caps_lock_right
         combo_right_caps_lock_v1_TKZ {
             key-positions = <POS_RH_T2 POS_RH_T6>;
@@ -1509,19 +1468,8 @@
             &kp GRAVE                          &kp N1                         &kp N2                           &kp N3                           &kp N4  &kp N5                                                                                                                                   &kp N6                            &kp N7                            &kp N8                          &kp N9                              &kp N0  &kp MINUS
               &kp TAB                           &kp Q                          &kp W                            &kp E                            &kp R   &kp T                                                                                                                                    &kp Y                             &kp U                             &kp I                           &kp O                               &kp P   &kp DE_UE
               &kp ESC  &HRM_left_pinky_v1B_TKZ LALT A  &HRM_left_ring_v1B_TKZ LGUI S  &HRM_left_middy_v1B_TKZ LCTRL D  &HRM_left_index_v1B_TKZ LSHFT F   &kp G                                                                                                                                    &kp H  &HRM_right_index_v1B_TKZ RSHFT J  &HRM_right_middy_v1B_TKZ RCTRL K  &HRM_right_ring_v1B_TKZ RGUI L  &HRM_right_pinky_v1B_TKZ LALT SEMI    &kp SQT
-      &kp NON_US_BSLH                           &kp Z                          &kp X                            &kp C                            &kp V   &kp B                        &kp LSHFT  &kp LCTRL    &lower  &kp LGUI                      &kp RCTRL                         &kp RSHFT   &kp N                             &kp M                         &kp COMMA                         &kp DOT                            &kp FSLH  &kp DE_HASH
+      &kp NON_US_BSLH                           &kp Z                          &kp X                            &kp C                            &kp V   &kp B                        &kp LSHFT  &kp LCTRL     &none  &kp LGUI                      &kp RCTRL                         &kp RSHFT   &kp N                             &kp M                         &kp COMMA                         &kp DOT                            &kp FSLH  &kp DE_HASH
  &magic LAYER_Magic 0                        &kp HOME                        &kp END                         &kp LEFT                        &kp RIGHT          &thumb_v2_TKZ LAYER_Cursor BSPC    &thumb_mt_TKZ LGUI DEL  &kp LALT  &kp RALT  &thumb_v2_TKZ LAYER_Mouse RET  &space_v3_TKZ LAYER_Symbol SPACE                                    &kp UP                          &kp DOWN                     &kp DE_PLUS                          &kp PG_DN  &kp PG_UP
-            >;
-        };
-
-        layer_Typing {
-            bindings = <
-               &trans  &trans  &trans  &trans  &trans                                                                  &trans  &trans  &trans    &trans  &trans
-               &trans  &trans  &trans  &trans  &trans  &trans                                                  &trans  &trans  &trans  &trans    &trans  &trans
-               &trans  &trans  &trans  &trans  &trans  &trans                                                  &trans  &trans  &trans  &trans    &trans  &trans
-               &trans   &kp A   &kp S   &kp D   &kp F  &trans                                                  &trans   &kp J   &kp K   &kp L  &kp SEMI  &trans
-               &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans
- &magic LAYER_Magic 0  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans    &trans  &trans
             >;
         };
 
@@ -1624,17 +1572,6 @@
             >;
         };
 
-        layer_Gaming {
-            bindings = <
- &kp ESC      &kp P   &kp O   &kp N  &kp BSPC                                                                                   &kp F1     &kp F2    &kp F3     &kp F4     &kp F5
-   &kp M     &kp N6  &kp N7  &kp N8    &kp N9  &kp N0                                                                &kp F6     &kp F7     &kp F8    &kp F9    &kp F10    &kp F11
-   &kp I     &kp N1  &kp N2  &kp N3    &kp N4  &kp N5                                                                 &kp Y      &kp U      &kp I     &kp O      &kp P    &kp F12
-   &kp T    &kp TAB   &kp Q   &kp W     &kp E   &kp R                                                                 &kp H      &kp J      &kp K     &kp L   &kp SEMI    &kp SQT
-   &kp G  &kp LSHFT   &kp A   &kp S     &kp D   &kp F  &kp LSHFT   &kp LALT    &kp V   &kp ESC    &kp UP    &kp RET   &kp N      &kp M  &kp COMMA   &kp DOT   &kp FSLH   &kp BSLH
-   &kp B  &kp LCTRL   &kp Z   &kp X     &kp C          &kp SPACE  &kp LCTRL  &kp RET  &kp LEFT  &kp DOWN  &kp RIGHT          &kp MINUS   &kp LBKT  &kp RBKT  &kp EQUAL  &kp GRAVE
-            >;
-        };
-
         layer_Cursor {
             bindings = <
      &none      &none                    &none                    &none      &none                                                                                                                                     &none          &none      &none      &none      &none
@@ -1701,21 +1638,10 @@
             >;
         };
 
-        layer_Lower {
-            bindings = <
-         &kp C_BRI_DN  &kp C_BRI_UP      &kp C_PREV      &kp C_NEXT         &kp C_PP                                                                                        &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP            &none  &kp PAUSE_BREAK
-               &trans         &none           &none           &none            &none   &kp HOME                                                                 &kp LS(N9)  &kp KP_NUM     &kp EQUAL  &kp KP_SLASH  &kp KP_MULTIPLY  &kp PRINTSCREEN
-               &trans         &none           &none    &kp UP_ARROW            &none    &kp END                                                                 &kp LS(N0)   &kp KP_N7     &kp KP_N8     &kp KP_N9     &kp KP_MINUS   &kp SCROLLLOCK
-               &trans         &none  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp PG_UP                                                                 &kp LS(N5)   &kp KP_N4     &kp KP_N5     &kp KP_N6      &kp KP_PLUS            &none
-               &trans     &kp K_APP           &none         &kp F11          &kp F12  &kp PG_DN  &trans  &trans  &to LAYER_HRM_WinLinx  &trans  &trans  &trans   &kp COMMA   &kp KP_N1     &kp KP_N2     &kp KP_N3     &kp KP_ENTER           &trans
- &magic LAYER_Magic 0      &kp CAPS         &kp INS         &kp F11          &kp F12             &trans  &trans                 &trans  &trans  &trans  &trans               &kp KP_N0     &kp KP_N0    &kp KP_DOT     &kp KP_ENTER           &trans
-            >;
-        };
-
         layer_Magic {
             bindings = <
                  &none            &none             &none            &none            &none                                                                                      &none   &none   &none  &bt BT_CLR  &bt BT_CLR_ALL
- &to LAYER_HRM_WinLinx  &none  &to LAYER_Typing  &none  &none  &to LAYER_Autoshift   &bt_0  &bt_1  &bt_2  &bt_3  &out OUT_USB  &none
+ &to LAYER_HRM_WinLinx  &none  &none             &none  &none  &to LAYER_Autoshift   &bt_0  &bt_1  &bt_2  &bt_3  &out OUT_USB  &none
  &rgb_ug RGB_STATUS  &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG   &none  &none  &none  &bt BT_CLR  &bt BT_CLR_ALL  &none
            &bootloader  &rgb_ug RGB_SPD   &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD      &rgb_ug RGB_EFF                                                         &none   &none   &none   &none       &none     &bootloader
             &sys_reset            &none             &none            &none            &none                &none   &bt_2   &bt_3         &none   &none   &none   &none   &none   &none   &none   &none       &none      &sys_reset

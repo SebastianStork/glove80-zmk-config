@@ -60,8 +60,6 @@ def legend(binding):
         return key_label(args[1]), f"Hold: {layer_label(args[0])}"
     if behavior == "magic":
         return "RGB status", f"Hold: {layer_label(args[0])}"
-    if behavior == "lower":
-        return "Lower", "2×: lock"
     if behavior == "to":
         return f"To {layer_label(args[0])}", ""
     if behavior == "mo":

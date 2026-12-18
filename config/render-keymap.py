@@ -8,10 +8,9 @@ import sys
 from pathlib import Path
 
 
-LAYERS = {"HRM_WinLinx": "Base", "Cursor": "Cursor", "Symbol": "Symbol", "Mouse": "Mouse", "Magic": "Meta"}
+LAYERS = {"Base": "Base", "Cursor": "Cursor", "Symbol": "Symbol", "Mouse": "Mouse", "Magic": "Magic"}
 MOUSE_BUTTONS = {"LCLK": "Left click", "MCLK": "Middle click", "RCLK": "Right click",
                  "MB4": "Mouse 4", "MB5": "Mouse 5"}
-MOUSE_SPEEDS = {"LAYER_MouseSlow": "Slow", "LAYER_MouseFast": "Fast", "LAYER_MouseWarp": "Warp"}
 GERMAN_KEYS = {
     "Y": "Z", "Z": "Y", "GRAVE": "^", "MINUS": "ß", "EQUAL": "´", "LBKT": "Ü",
     "RBKT": "+", "BSLH": "#", "SEMI": "Ö", "SQT": "Ä", "FSLH": "-", "NON_US_BSLH": "<",
@@ -28,9 +27,6 @@ DE_SYMBOLS = dict(zip(
 ))
 MODIFIERS = {"LC": "Ctrl", "RC": "Ctrl", "LS": "Shift", "RS": "Shift", "LA": "Alt",
              "RA": "AltGr", "LG": "Super", "RG": "Super"}
-RGB = {"SPI": "Speed +", "SPD": "Speed −", "SAI": "Sat +", "SAD": "Sat −", "HUI": "Hue +",
-       "HUD": "Hue −", "BRI": "Bright +", "BRD": "Bright −", "TOG": "RGB on/off",
-       "EFF": "RGB effect", "STATUS": "RGB status"}
 
 
 def key_label(key):
@@ -56,32 +52,20 @@ def legend(binding):
         return key_label(args[0]), ""
     if behavior.startswith("HRM_") or behavior == "thumb_mt_TKZ":
         return key_label(args[1]), f"Hold: {key_label(args[0])}"
-    if behavior in {"space_v3_TKZ", "thumb_v2_TKZ", "meta_acute"}:
+    if behavior in {"space_v3_TKZ", "thumb_v2_TKZ"}:
         return key_label(args[1]), f"Hold: {layer_label(args[0])}"
-    if behavior == "magic":
-        return "RGB status", f"Hold: {layer_label(args[0])}"
-    if behavior == "to":
-        return f"To {layer_label(args[0])}", ""
     if behavior == "mo":
-        return MOUSE_SPEEDS.get(args[0], layer_label(args[0])), "Hold"
+        return layer_label(args[0]), "Hold"
     if behavior == "mkp":
         return MOUSE_BUTTONS.get(args[0], args[0]), ""
-    if behavior in {"mmv", "msc"}:
-        prefix = "Move" if behavior == "mmv" else "Scroll"
-        direction = args[0].removeprefix("MOVE_").removeprefix("SCRL_")
-        return f"{prefix} {key_label(direction)}", ""
     if behavior == "sk":
         return f"Sticky {key_label(args[0])}", ""
     if behavior in {"bt_0", "bt_1", "bt_2", "bt_3"}:
         return f"BT {int(behavior[-1]) + 1}", ""
     if behavior == "bt":
         return {"BT_CLR": "Clear BT", "BT_CLR_ALL": "Clear all BT"}.get(args[0], args[0]), ""
-    if behavior == "rgb_ug":
-        return RGB.get(args[0].removeprefix("RGB_"), args[0]), ""
     if behavior == "out":
         return args[0].removeprefix("OUT_"), ""
-    if behavior.startswith("cur_"):
-        return behavior.removeprefix("cur_").removesuffix("_v1_TKZ").replace("_", " ").capitalize(), ""
     return {"none": "", "trans": "▽", "bootloader": "Bootloader", "sys_reset": "Restart",
             "symb_dotdot_v1_TKZ": ".."}.get(behavior, binding), ""
 
@@ -171,16 +155,15 @@ PAGE = """<!doctype html>
 </style>
 <body>
 <h1>Glove80 &amp; Go60 keymaps</h1>
-<p>German QWERTZ legends · Hold actions are shown beneath taps · Hover a key for its ZMK binding.</p>
 """
 
 
 if __name__ == "__main__":
-    _, parser, shared_keymap, go60_keymap, boards_dir, output = sys.argv
-    tools = runpy.run_path(parser)
+    _, glove80_expander, glove80_keymap, go60_keymap, boards_dir, output = sys.argv
+    tools = runpy.run_path(glove80_expander)
     board_data = [
         (label, Path(keymap).read_text(), physical_keys(
             Path(boards_dir) / board / f"{board}-layouts.dtsi"))
-        for label, board, keymap in [("Glove80", "glove80", shared_keymap), ("Go60", "go60", go60_keymap)]
+        for label, board, keymap in [("Glove80", "glove80", glove80_keymap), ("Go60", "go60", go60_keymap)]
     ]
     Path(output).write_text(render(board_data, tools["LAYER"], tools["POSITION"]), encoding="utf-8")

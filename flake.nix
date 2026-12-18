@@ -14,21 +14,21 @@
       # what their CI / cachix produces.
       pkgs = import "${zmk}/nix/pinned-nixpkgs.nix" { inherit system; };
 
-      sharedKeymap = ./config/shared.keymap;
-      projector = ./config/project-go60.py;
-      go60Keymap = pkgs.runCommandNoCC "go60.keymap" { } ''
-        ${pkgs.python3}/bin/python3 ${projector} ${sharedKeymap} "$out"
+      go60Keymap = ./config/go60.keymap;
+      glove80Expander = ./config/expand-glove80.py;
+      glove80Keymap = pkgs.runCommandNoCC "glove80.keymap" { } ''
+        ${pkgs.python3}/bin/python3 ${glove80Expander} ${go60Keymap} "$out"
       '';
 
       firmware = import zmk { inherit pkgs; };
 
       glove80_left = firmware.zmk.override {
         board = "glove80_lh";
-        keymap = sharedKeymap;
+        keymap = glove80Keymap;
       };
       glove80_right = firmware.zmk.override {
         board = "glove80_rh";
-        keymap = sharedKeymap;
+        keymap = glove80Keymap;
       };
 
       go60_left = firmware.zmk.override {
@@ -48,8 +48,8 @@
 
         keymap-preview = pkgs.runCommandNoCC "keymap-preview" { } ''
           mkdir -p "$out"
-          ${pkgs.python3}/bin/python3 ${./config/render-keymap.py} ${projector} \
-            ${sharedKeymap} ${go60Keymap} ${zmk}/app/boards/arm "$out/index.html"
+          ${pkgs.lib.getExe pkgs.python3} ${./config/render-keymap.py} ${glove80Expander} \
+            ${glove80Keymap} ${go60Keymap} ${zmk}/app/boards/arm "$out/index.html"
         '';
       };
     };
